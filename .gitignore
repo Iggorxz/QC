@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# LaTeX build files (report.pdf is kept)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+build.log
+
+# Archives and copies of the report for submission
+*.zip
+Lab*/Voloshyn_*_report.pdf
+
+# Not part of this repository
+QDS/
+
+# macOS
+.DS_Store
+
+# Only code, README and the PDF report are tracked
+Lab*/results/
+Lab*/figures/
+Lab*/report/*
+!Lab*/report/report.pdf
