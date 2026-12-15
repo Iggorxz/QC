@@ -182,3 +182,30 @@ def counts_to_int(counts):
         y = int(key.replace(" ", ""), 2)
         out[y] = out.get(y, 0) + v
     return out
+
+
+class ChainPredicate:
+    def __init__(self, n):
+        self.n = n
+        self.name = f"chain{n}"
+        self.factors = [((1,), 1)] + [((i, i + 1), 0 if i % 2 else 1) for i in range(1, n)]
+        self.n_terms = 0
+
+    def evaluate(self, bits):
+        return int(all((sum(bits[i - 1] for i in v) + c) % 2 == 1 for v, c in self.factors))
+
+    def solutions(self):
+        return [x for x in range(2 ** self.n) if self.evaluate(int_to_bits(x, self.n))]
+
+    def append_oracle(self, qc, x, out, anc, aux, mode):
+        n = self.n
+        for i in range(n - 1, 0, -1):
+            qc.cx(x[i - 1], x[i])
+        flips = [x[0]] + [x[i] for i in range(1, n) if self.factors[i][1] == 1]
+        for q in flips:
+            qc.x(q)
+        apply_mcx(qc, list(x), out, mode, aux)
+        for q in flips:
+            qc.x(q)
+        for i in range(1, n):
+            qc.cx(x[i - 1], x[i])
